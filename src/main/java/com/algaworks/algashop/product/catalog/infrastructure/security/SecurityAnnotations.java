@@ -22,7 +22,7 @@ public class SecurityAnnotations {
             java.lang.annotation.ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
-    @PreAuthorize("hasAuthority('SCOPE_products:write')")
+    @PreAuthorize("hasAuthority('SCOPE_products:write') and hasRole('MANAGER')")
     public @interface CanWriteProducts {
     }
     @Target({
