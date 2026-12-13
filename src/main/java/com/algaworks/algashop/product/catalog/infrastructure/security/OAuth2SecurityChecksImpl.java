@@ -1,6 +1,6 @@
 package com.algaworks.algashop.product.catalog.infrastructure.security;
 
-import com.algaworks.algashop.product.catalog.application.security.SecurityCheckApplicationService;
+import com.algaworks.algashop.product.catalog.application.security.SecurityChecks;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.UUID;
 @Slf4j
 @Service(value = "securityCheck")
-public class OAuth2SecurityCheckApplicationServiceImpl  implements SecurityCheckApplicationService {
+public class OAuth2SecurityChecksImpl implements SecurityChecks {
 
 @Override
 public UUID getAuthenticatedUserId() {
