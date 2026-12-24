@@ -22,7 +22,7 @@ public class SecurityAnnotations {
             java.lang.annotation.ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
-    @PreAuthorize("hasAuthority('SCOPE_products:write')")
+    @PreAuthorize("hasAuthority('SCOPE_products:write') and hasAnyRole('MANAGER', 'OPERATOR')")
     public @interface CanWriteProducts {
     }
     @Target({
@@ -30,7 +30,7 @@ public class SecurityAnnotations {
             java.lang.annotation.ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
-    @PreAuthorize("hasAuthority('SCOPE_products:restock:write')")
+    @PreAuthorize("hasAuthority('SCOPE_products:stock:write') and hasRole('MANAGER')")
     public @interface CanRestockProducts {
     }
 
@@ -48,7 +48,7 @@ public class SecurityAnnotations {
             java.lang.annotation.ElementType.TYPE
     })
     @Retention(RetentionPolicy.RUNTIME)
-    @PreAuthorize("hasAuthority('SCOPE_categories:write')")
+    @PreAuthorize("hasAuthority('SCOPE_categories:write') and hasAnyRole('MANAGER', 'OPERATOR')")
     public @interface CanWriteCategories {
     }
 
