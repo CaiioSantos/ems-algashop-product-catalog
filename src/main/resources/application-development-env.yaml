@@ -1,4 +1,7 @@
 spring:
+  config:
+    import:
+      - aws-secretsmanager:/secret/algashop/product-catalog/database?prefix=product-catalog.secrets.datasource.
   cache:
     type: redis
   mongodb:
