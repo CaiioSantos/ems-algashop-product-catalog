@@ -19,7 +19,7 @@ spring:
         static: us-east-1
       endpoint: http://algashop-localstack:4566
       credentials:
-        access-key: LSIAQAAAAAAVNCBMPNSG
+        access-key: test
         secret-key: test
       s3:
         enabled: true
@@ -45,3 +45,13 @@ algashop:
   storage:
       s3:
         bucket-name: algashop-product-image
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://service-registry:8761/eureka
+    healthcheck:
+      enabled: true
+  instance:
+    instanceId: ${random.value}
+    prefer-ip-address: true
